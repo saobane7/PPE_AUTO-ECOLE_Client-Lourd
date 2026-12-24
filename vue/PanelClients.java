@@ -140,25 +140,50 @@ public class PanelClients extends PanelPrincipal implements ActionListener {
     }
 
     public void insertClient(){
-        Client c=new Client(txtNom.getText(),txtPrenom.getText(),txtEmail.getText(),"pass",
-                txtTelephone.getText(),txtNaissance.getText(),txtType.getText());
+        // Validation
+        if (txtNom.getText().isEmpty() || txtPrenom.getText().isEmpty()
+            || txtEmail.getText().isEmpty() || txtTelephone.getText().isEmpty()
+            || txtNaissance.getText().isEmpty() || txtType.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Veuillez remplir tous les champs.");
+            return;
+        }
+        if (!txtNaissance.getText().matches("\\d{4}-\\d{2}-\\d{2}")) {
+            JOptionPane.showMessageDialog(this, "Date de naissance au format AAAA-MM-JJ.");
+            return;
+        }
+        if (!txtType.getText().matches("etudiant|particulier|professionnel")) {
+            JOptionPane.showMessageDialog(this, "Type = etudiant, particulier ou professionnel.");
+            return;
+        }
 
+        Client c = new Client(txtNom.getText(), txtPrenom.getText(), txtEmail.getText(),
+                              "pass", txtTelephone.getText(), txtNaissance.getText(), txtType.getText());
         Controleur.insertClient(c);
+
         unTableau.setDonnees(obtenirDonnees(""));
-        lbNbClients.setText("Nombre de clients : "+unTableau.getRowCount());
+        lbNbClients.setText("Nombre de clients : " + unTableau.getRowCount());
         vider();
+        JOptionPane.showMessageDialog(this, "Client ajouté");
     }
 
     public void updateClient(){
-        int i=tableClients.getSelectedRow();
-        int id=Integer.parseInt(unTableau.getValueAt(i,0).toString());
+        int i = tableClients.getSelectedRow();
+        if (i == -1) { JOptionPane.showMessageDialog(this, "Sélectionnez un client."); return; }
+        int id = Integer.parseInt(unTableau.getValueAt(i, 0).toString());
 
-        Client c=new Client(id,txtNom.getText(),txtPrenom.getText(),txtEmail.getText(),"pass",
-                txtTelephone.getText(),txtNaissance.getText(),txtType.getText());
+        // Conserver le mot de passe actuel
+        String mdpActuel = "pass";
+        for (Client c : Controleur.selectAllClients("")) {
+            if (c.getIdClient() == id) { mdpActuel = c.getMotDePasse(); break; }
+        }
 
+        Client c = new Client(id, txtNom.getText(), txtPrenom.getText(), txtEmail.getText(),
+                              mdpActuel, txtTelephone.getText(), txtNaissance.getText(), txtType.getText());
         Controleur.updateClient(c);
+
         unTableau.setDonnees(obtenirDonnees(""));
         vider();
+        JOptionPane.showMessageDialog(this, "Client modifié");
     }
 
     public void deleteClient(){

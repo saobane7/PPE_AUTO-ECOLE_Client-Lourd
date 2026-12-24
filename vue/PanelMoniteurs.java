@@ -194,55 +194,47 @@ public class PanelMoniteurs extends PanelPrincipal implements ActionListener
         btModifier.setEnabled(false);
     }
 
-    public void insertMoniteur () {
-        if (txtNom.getText().equals("") || txtPrenom.getText().equals("") ||
-            txtEmail.getText().equals("") || txtTelephone.getText().equals("") ||
-            txtDateEmbauche.getText().equals("") || txtAgrement.getText().equals("")) {
-
+    public void insertMoniteur() {
+        if (txtNom.getText().isEmpty() || txtPrenom.getText().isEmpty()
+            || txtEmail.getText().isEmpty() || txtTelephone.getText().isEmpty()
+            || txtDateEmbauche.getText().isEmpty() || txtAgrement.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Veuillez remplir tous les champs.");
+            return;
         }
-        else {
-            Moniteur m = new Moniteur(
-                txtNom.getText(),
-                txtPrenom.getText(),
-                txtEmail.getText(),
-                "pass",
-                txtTelephone.getText(),
-                txtDateEmbauche.getText(),
-                txtAgrement.getText()
-            );
-
-            Controleur.insertMoniteur(m);
-            JOptionPane.showMessageDialog(this, "Insertion réussie du moniteur.");
-
-            this.unTableau.setDonnees(this.obtenirDonnees(""));
-            this.lbNbMoniteurs.setText(
-                "Le nombre de moniteurs est de : " + this.unTableau.getRowCount()
-            );
-            this.viderChamps();
+        if (!txtDateEmbauche.getText().matches("\\d{4}-\\d{2}-\\d{2}")) {
+            JOptionPane.showMessageDialog(this, "Date d'embauche au format AAAA-MM-JJ.");
+            return;
         }
+
+        Moniteur m = new Moniteur(txtNom.getText(), txtPrenom.getText(), txtEmail.getText(),
+                                  "pass", txtTelephone.getText(), txtDateEmbauche.getText(),
+                                  txtAgrement.getText());
+        Controleur.insertMoniteur(m);
+
+        this.unTableau.setDonnees(this.obtenirDonnees(""));
+        this.lbNbMoniteurs.setText("Le nombre de moniteurs est de : " + this.unTableau.getRowCount());
+        this.viderChamps();
+        JOptionPane.showMessageDialog(this, "Moniteur ajouté");
     }
 
-    public void updateMoniteur () {
-        int numLigne = tableMoniteurs.getSelectedRow(); 
-        int id = Integer.parseInt(unTableau.getValueAt(numLigne, 0).toString()); 
+    public void updateMoniteur() {
+        int numLigne = tableMoniteurs.getSelectedRow();
+        if (numLigne == -1) { JOptionPane.showMessageDialog(this, "Sélectionnez un moniteur."); return; }
+        int id = Integer.parseInt(unTableau.getValueAt(numLigne, 0).toString());
 
-        Moniteur m = new Moniteur(
-            id,
-            txtNom.getText(),
-            txtPrenom.getText(),
-            txtEmail.getText(),
-            "pass",
-            txtTelephone.getText(),
-            txtDateEmbauche.getText(),
-            txtAgrement.getText()
-        );
+        String mdpActuel = "pass";
+        for (Moniteur m : Controleur.selectAllMoniteurs("")) {
+            if (m.getIdMoniteur() == id) { mdpActuel = m.getMotDePasse(); break; }
+        }
 
+        Moniteur m = new Moniteur(id, txtNom.getText(), txtPrenom.getText(), txtEmail.getText(),
+                                  mdpActuel, txtTelephone.getText(), txtDateEmbauche.getText(),
+                                  txtAgrement.getText());
         Controleur.updateMoniteur(m);
-        JOptionPane.showMessageDialog(this, "Modification réussie du moniteur.");
 
         this.unTableau.setDonnees(this.obtenirDonnees(""));
         this.viderChamps();
+        JOptionPane.showMessageDialog(this, "Moniteur modifié");
     }
 
     public void deleteMoniteur () {

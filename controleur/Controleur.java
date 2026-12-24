@@ -121,6 +121,59 @@ public class Controleur {
 	public static void updateExamen(Examen unExamen) {
 	    Modele.updateExamen(unExamen);
 	}
+	
+	
+	/*****************BESOIN**********************/
+	
+	public static CoursPratique selectCoursPratiqueDuJour(int idClient) {
+	    return Modele.selectCoursPratiqueDuJour(idClient);
+	}
+
+	public static CoursPratique selectProchainCoursPratique(int idClient) {
+	    return Modele.selectProchainCoursPratique(idClient);
+	}
+
+	public static int[] getStatsHeuresClient(int idClient) {
+	    return Modele.getStatsHeuresClient(idClient);
+	}
+
+	public static ArrayList<CoursPratique> selectTroisProchainsCours(int idClient) {
+	    return Modele.selectTroisProchainsCours(idClient);
+	}
+	
+	public static ArrayList<CoursPratique> selectCoursPratiquesByClient(int idClient) {
+	    return Modele.selectCoursPratiquesByClient(idClient);
+	}
+	public static ArrayList<Examen> selectExamensByClient(int idClient) {
+	    return Modele.selectExamensByClient(idClient);
+	}
+	public static Moniteur selectMoniteurById(int idMoniteur) {
+	    return Modele.selectMoniteurById(idMoniteur);
+	}
+	public static ArrayList<InscriptionTheorique> selectInscriptionsByClient(int idClient) {
+	    return Modele.selectInscriptionsByClient(idClient);
+	}
+	public static ArrayList<CoursTheorique> selectCoursTheoriquesDisponibles() {
+	    return Modele.selectCoursTheoriquesDisponibles();
+	}
+	
+	public static ArrayList<CoursPratique> selectCoursPratiquesByMoniteur(int idMoniteur) {
+	    return Modele.selectCoursPratiquesByMoniteur(idMoniteur);
+	}
+	public static ArrayList<Client> selectElevesByMoniteur(int idMoniteur) {
+	    return Modele.selectElevesByMoniteur(idMoniteur);
+	}
+	public static int[] getStatsMoniteur(int idMoniteur) {
+	    return Modele.getStatsMoniteur(idMoniteur);
+	}
+	
+	public static void updateStatutCoursPratique(int idSeance, String statut) {
+	    Modele.updateStatutCoursPratique(idSeance, statut);
+	}
+
+	public static void updateStatutCoursTheorique(int idCours, String statut) {
+	    Modele.updateStatutCoursTheorique(idCours, statut);
+	}
 
 
 

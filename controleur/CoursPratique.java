@@ -13,15 +13,16 @@ public class CoursPratique {
     private String vehicule; 
 
     public CoursPratique(String dateSeance, String heureDebut, String heureFin,
-                         int idMoniteur, int idClient, String statut, String notes , String vehicule) {
-        this.dateSeance = dateSeance;
-        this.heureDebut = heureDebut;
-        this.heureFin = heureFin;
-        this.idMoniteur = idMoniteur;
-        this.idClient = idClient;
-        this.statut = statut;
-        this.notes = notes;
-    }
+            int idMoniteur, int idClient, String statut, String notes , String vehicule) {
+this.dateSeance = dateSeance;
+this.heureDebut = heureDebut;
+this.heureFin = heureFin;
+this.idMoniteur = idMoniteur;
+this.idClient = idClient;
+this.statut = statut;
+this.notes = notes;
+this.vehicule = vehicule;   // <-- LIGNE AJOUTÉE
+}
 
     public CoursPratique(int idSeance, String dateSeance, String heureDebut, String heureFin,
                          int idMoniteur, int idClient, String statut, String notes , String vehicule) {
